@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}InternVision Smart Tools Suite{% endblock %}</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span>Intern</span>Vision
+            <p style="font-size: 10px; color: #aaa; margin-top: 6px;">
+                SMART TOOLS SUITE
+            </p>
+        </div>
+
+        <p style="color: #85859e; font-size: 10px;
+                  font-weight: 700; letter-spacing: 2px;
+                  margin: 25px 12px 12px;">
+            MAIN MENU
+        </p>
+
+        <nav>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('securegen') }}"
+               class="nav-link {% if request.endpoint == 'securegen' %}active{% endif %}">
+                <span>🔐</span> SecureGen
+            </a>
+
+            <a href="{{ url_for('fintrack') }}"
+               class="nav-link {% if request.endpoint == 'fintrack' %}active{% endif %}">
+                <span>💰</span> FinTrack
+            </a>
+
+        </nav>
+
+        <div style="position: absolute; bottom: 25px; left: 20px;
+                    right: 20px; color: #85859e;
+                    font-size: 11px; line-height: 1.8;">
+            <p>InternVision Technology</p>
+            <p>Python Internship Project</p>
+            <p>© 2026 InternVision</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="muted" style="font-size: 12px;">
+                    INTERNVISION / WORKSPACE
+                </p>
+
+                <h3 style="margin-top: 5px;">
+                    Smart Tools Dashboard
+                </h3>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px;">
+
+                <div style="text-align: right;">
+                    <strong style="font-size: 13px;">Admin Workspace</strong>
+                    <p class="muted" style="font-size: 11px;">
+                        Python & Flask
+                    </p>
+                </div>
+
+                <div style="
+                    width: 42px;
+                    height: 42px;
+                    border-radius: 50%;
+                    background: #6c63ff;
+                    color: white;
+                    display: grid;
+                    place-items: center;
+                    font-weight: 800;
+                    font-size: 16px;">
+                    IV
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            {% block content %}
+
+            {% endblock %}
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer style="
+            text-align: center;
+            padding: 25px 10px;
+            color: #858ba3;
+            font-size: 12px;
+            margin-top: 25px;">
+
+            <p>© 2026 InternVision Smart Tools Suite</p>
+            <p style="margin-top: 7px;">
+                Developed using Python, Flask, HTML, CSS & JavaScript
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

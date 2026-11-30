@@ -1,0 +1,190 @@
+
+{% extends "base.html" %}
+
+{% block title %}FinTrack | InternVision Smart Tools{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">FINANCIAL MANAGEMENT</p>
+        <h1>FinTrack</h1>
+        <p class="muted">
+            Track your income, expenses and available balance.
+        </p>
+    </div>
+</section>
+
+<!-- Financial Summary -->
+<section class="stats-grid">
+
+    <div class="panel stat-card">
+        <p>Total Income</p>
+        <h2>₹{{ "%.2f"|format(total_income) }}</h2>
+        <span class="tag">Income</span>
+    </div>
+
+    <div class="panel stat-card">
+        <p>Total Expenses</p>
+        <h2>₹{{ "%.2f"|format(total_expenses) }}</h2>
+        <span class="tag">Expenses</span>
+    </div>
+
+    <div class="panel stat-card">
+        <p>Available Balance</p>
+        <h2>₹{{ "%.2f"|format(balance) }}</h2>
+        <span class="tag">Balance</span>
+    </div>
+
+</section>
+
+<!-- Add Transaction Form -->
+<section class="panel">
+    <div class="section-heading">
+        <div>
+            <h3>Add New Transaction</h3>
+            <p class="muted">Enter your income or expense details.</p>
+        </div>
+    </div>
+
+    <form method="POST" class="form-grid">
+
+        <div>
+            <label for="title">Transaction Title</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Example: Monthly Salary"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="amount">Amount (₹)</label>
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                placeholder="Enter amount"
+                min="0.01"
+                step="0.01"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="">Select Category</option>
+                <option value="Salary">Salary</option>
+                <option value="Food">Food</option>
+                <option value="Education">Education</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="type">Transaction Type</label>
+            <select id="type" name="type" required>
+                <option value="">Select Type</option>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="transactionDate">Date</label>
+            <input
+                type="date"
+                id="transactionDate"
+                name="date"
+                value="{{ today }}"
+                max="{{ today }}"
+                required
+            >
+        </div>
+
+        <div>
+            <button type="submit" class="primary-btn">
+                + Add Transaction
+            </button>
+        </div>
+
+    </form>
+</section>
+
+<!-- Transaction History -->
+<section class="panel">
+
+    <div class="section-heading">
+        <div>
+            <h3>Transaction History</h3>
+            <p class="muted">All your recorded transactions.</p>
+        </div>
+
+        <a href="{{ url_for('export_csv') }}" class="secondary-btn">
+            Export CSV
+        </a>
+    </div>
+
+    {% if transactions %}
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for transaction in transactions %}
+                <tr>
+                    <td>{{ transaction.date }}</td>
+                    <td>{{ transaction.title }}</td>
+                    <td>{{ transaction.category }}</td>
+                    <td>
+                        <span class="tag">
+                            {{ transaction.type }}
+                        </span>
+                    </td>
+                    <td>
+                        ₹{{ "%.2f"|format(transaction.amount) }}
+                    </td>
+                    <td>
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_transaction', id=transaction.id) }}"
+                            onsubmit="return confirm('Delete this transaction?');"
+                        >
+                            <button type="submit" class="secondary-btn">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <p class="empty-state">
+        No transactions found. Add your first transaction above.
+    </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,151 @@
+
+{% extends "base.html" %}
+
+{% block title %}SecureGen | InternVision Smart Tools{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">SMART UTILITY</p>
+        <h1>SecureGen</h1>
+        <p class="muted">
+            Generate secure passwords and random sample data.
+        </p>
+    </div>
+</section>
+
+<div class="tool-grid">
+
+    <!-- Password Generator -->
+    <div class="panel tool-card">
+        <div class="tool-icon">🔐</div>
+        <h3>Password Generator</h3>
+        <p>Create a random password for your applications.</p>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="password">
+
+            <div class="form-grid">
+                <label for="length">Password Length</label>
+                <input
+                    type="number"
+                    id="length"
+                    name="length"
+                    min="8"
+                    max="64"
+                    value="12"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Generate Password
+            </button>
+        </form>
+
+        {% if password %}
+        <div class="result-box">
+            <p>Generated Password</p>
+            <strong id="passwordResult">{{ password }}</strong>
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="copyText('passwordResult')"
+            >
+                Copy Password
+            </button>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Random Number -->
+    <div class="panel tool-card">
+        <div class="tool-icon">🔢</div>
+        <h3>Random Number</h3>
+        <p>Generate a random number between 1 and 10000.</p>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="number">
+
+            <button type="submit" class="primary-btn">
+                Generate Number
+            </button>
+        </form>
+
+        {% if random_number is not none %}
+        <div class="result-box">
+            <p>Generated Number</p>
+            <strong id="numberResult">{{ random_number }}</strong>
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="copyText('numberResult')"
+            >
+                Copy Number
+            </button>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Random Name -->
+    <div class="panel tool-card">
+        <div class="tool-icon">👤</div>
+        <h3>Random Name Generator</h3>
+        <p>Generate a sample random name.</p>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="name">
+
+            <button type="submit" class="primary-btn">
+                Generate Name
+            </button>
+        </form>
+
+        {% if random_name %}
+        <div class="result-box">
+            <p>Generated Name</p>
+            <strong id="nameResult">{{ random_name }}</strong>
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="copyText('nameResult')"
+            >
+                Copy Name
+            </button>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Random Email -->
+    <div class="panel tool-card">
+        <div class="tool-icon">📧</div>
+        <h3>Random Email Generator</h3>
+        <p>Generate a sample email address.</p>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="email">
+
+            <button type="submit" class="primary-btn">
+                Generate Email
+            </button>
+        </form>
+
+        {% if random_email %}
+        <div class="result-box">
+            <p>Generated Email</p>
+            <strong id="emailResult">{{ random_email }}</strong>
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="copyText('emailResult')"
+            >
+                Copy Email
+            </button>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

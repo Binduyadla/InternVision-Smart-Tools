@@ -1,0 +1,116 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | InternVision Smart Tools{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">OVERVIEW</p>
+        <h1>Welcome to Smart Tools Suite</h1>
+        <p class="muted">
+            Manage your financial records and explore your smart utilities.
+        </p>
+    </div>
+</section>
+
+<section class="stats-grid">
+
+    <div class="panel stat-card">
+        <p>Total Income</p>
+        <h2>₹{{ "%.2f"|format(total_income) }}</h2>
+        <span class="tag">Income</span>
+    </div>
+
+    <div class="panel stat-card">
+        <p>Total Expenses</p>
+        <h2>₹{{ "%.2f"|format(total_expenses) }}</h2>
+        <span class="tag">Expenses</span>
+    </div>
+
+    <div class="panel stat-card">
+        <p>Current Balance</p>
+        <h2>₹{{ "%.2f"|format(balance) }}</h2>
+        <span class="tag">Balance</span>
+    </div>
+
+    <div class="panel stat-card">
+        <p>Total Transactions</p>
+        <h2>{{ total_transactions }}</h2>
+        <span class="tag">Records</span>
+    </div>
+
+</section>
+
+<section class="tool-grid">
+
+    <div class="panel tool-card">
+        <div class="tool-icon">🔐</div>
+        <h3>SecureGen</h3>
+        <p>
+            Generate secure passwords, random numbers, names and email data.
+        </p>
+        <a href="{{ url_for('securegen') }}" class="primary-btn">
+            Open SecureGen →
+        </a>
+    </div>
+
+    <div class="panel tool-card">
+        <div class="tool-icon">💰</div>
+        <h3>FinTrack</h3>
+        <p>
+            Record income and expenses, monitor your balance and export records.
+        </p>
+        <a href="{{ url_for('fintrack') }}" class="primary-btn">
+            Open FinTrack →
+        </a>
+    </div>
+
+</section>
+
+<section class="panel">
+    <div class="section-heading">
+        <div>
+            <h3>Recent Transactions</h3>
+            <p class="muted">Your latest financial activity</p>
+        </div>
+        <a href="{{ url_for('fintrack') }}" class="text-link">
+            View All →
+        </a>
+    </div>
+
+    {% if transactions %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for transaction in transactions[:5] %}
+                <tr>
+                    <td>{{ transaction.date }}</td>
+                    <td>{{ transaction.title }}</td>
+                    <td>{{ transaction.category }}</td>
+                    <td>{{ transaction.type }}</td>
+                    <td>₹{{ "%.2f"|format(transaction.amount) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-state">
+        No transactions yet. Add your first record in FinTrack.
+    </p>
+    {% endif %}
+</section>
+
+{% endblock %}
